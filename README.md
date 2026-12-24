@@ -37,7 +37,7 @@ In this workshop, while the structure of the repo looks complicated, organizing 
 ├── Dockerfile                    Builds a self-contained image that serves the model
 ├── .dockerignore                 Files excluded from the Docker build context
 ├── .gitignore                    Ignores caches, venvs, trained models, metrics.json
-├── .pre-commit-config.yaml       Local git hooks (ruff, whitespace, YAML checks)
+├── .pre-commit-config.yaml       Local git hooks (ruff, whitespace, YAML, secret scan)
 ├── .github/
 │   ├── workflows/
 │   │   ├── ci.yml                STARTER workflow: you extend this in the exercises
@@ -132,6 +132,7 @@ Our .pre-commit-config.yaml runs these checks:
 - end-of-file-fixer and trailing-whitespace clean up whitespace.
 - check-yaml catches broken YAML, which is useful when you’re writing workflows.
 - check-added-large-files blocks accidental commits of files over 500 KB, such as datasets or models.
+- gitleaks blocks a commit that contains a secret, such as an API key or a token.
 
 This was you no longer need to fear commiting issues!
 
@@ -179,7 +180,7 @@ A small churn-prediction project. It is deliberately simple so the focus stays o
 | `tests/test_features.py` | Checks feature functions behave correctly and never mutate their input. |
 | `tests/test_train.py` | Checks training returns metrics in a valid range and is deterministic for a fixed seed. |
 | `tests/test_api.py` | Trains a tiny model into a temp folder and tests `/health`, `/predict` and input validation with FastAPI's test client. |
-| `.pre-commit-config.yaml` | Runs ruff and basic file hygiene checks on every local commit ("shift left": catch problems before CI). |
+| `.pre-commit-config.yaml` | Runs ruff, basic file hygiene checks and a secret scan (gitleaks) on every local commit ("shift left": catch problems before CI). |
 | `pyproject.toml` | Single config file: dependencies (`serve` and `dev` extras), ruff lint rules, pytest and coverage settings. |
 
 
