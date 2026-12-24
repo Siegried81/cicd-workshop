@@ -13,3 +13,8 @@ metrics.json
 docs/*.pptx
 docs/*.docx
 docs/*.crdownload
+
+# Secrets
+.env
+.env.*
+!.env.example
